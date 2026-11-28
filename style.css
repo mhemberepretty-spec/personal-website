@@ -1339,3 +1339,176 @@ body.dark-mode .project-link:hover {
     background-color: #2563eb !important;
     color: #ffffff !important;
 }
+
+/* =========================================
+   MOTION
+   ========================================= */
+
+/* Scroll progress bar */
+
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0;
+    background: linear-gradient(90deg, #2563eb, #60a5fa);
+    z-index: 2000;
+    transition: width 0.1s linear;
+}
+
+/* Reveal on scroll */
+
+@keyframes revealUp {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reveal {
+    opacity: 0;
+}
+
+.reveal.is-visible {
+    animation: revealUp 0.75s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+    animation-delay: var(--reveal-delay, 0s);
+}
+
+/* Floating profile picture and soft pulsing glow */
+
+.home-image {
+    position: relative;
+}
+
+.home-image::before {
+    content: "";
+    position: absolute;
+    inset: -30px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(37, 99, 235, 0.22), transparent 70%);
+    animation: pulseGlow 4s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.home-image .profile-picture {
+    position: relative;
+    z-index: 1;
+    animation: floatY 5s ease-in-out infinite;
+}
+
+@keyframes floatY {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes pulseGlow {
+    0%, 100% { transform: scale(0.9); opacity: 0.55; }
+    50% { transform: scale(1.1); opacity: 1; }
+}
+
+/* Shimmering name */
+
+.home-text h1 span {
+    background: linear-gradient(90deg, #2563eb, #7c3aed, #2563eb);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 6s linear infinite;
+}
+
+body.dark-mode .home-text h1 span {
+    color: transparent;
+}
+
+@keyframes shimmer {
+    to { background-position: 200% center; }
+}
+
+/* Sliding underline on navigation links */
+
+.nav-links a {
+    position: relative;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 2px;
+    background: var(--primary-color);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    transform: scaleX(1);
+}
+
+/* Shine sweep on buttons */
+
+.btn,
+button {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.6s ease;
+    pointer-events: none;
+}
+
+.btn:hover::after {
+    left: 130%;
+}
+
+/* Small touches on cards and icons */
+
+.project-features span {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-features span:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.skill-icon {
+    transition: transform 0.4s ease;
+}
+
+.skill-card:hover .skill-icon {
+    transform: rotate(-10deg) scale(1.1);
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
